@@ -42,3 +42,8 @@
 - Redis DTO - клас  (плоская структура, готовая для кэша)
 - Загружаем города из MySql, трансформируем в DTO, сохраняем в Redis, тестируем чтение 
 ```
+3. Окружение
+```bash
+docker run --name mysql_JavaRush_modul_4 -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=root --restart unless-stopped -v mysql:/var/lib/mysql mysql:8
+
+```
