@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.lettuce.core.RedisClient;
 import org.hibernate.SessionFactory;
 import com.javarush.DAO.CountryDAO;
+import com.javarush.DAO.CityDAO;
 
 public class Main {
 
