@@ -2,7 +2,7 @@ package com.javarush.domain;
 
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.Set;
@@ -35,6 +35,8 @@ public class Country {
     @Column(name = "indep_year")
     private Short independenceYear;
 
+    private Integer population;
+
     @Column(name = "life_expectancy")
     private BigDecimal lifeExpectancy;
 
@@ -53,11 +55,15 @@ public class Country {
     @Column(name = "head_of_state")
     private String headOfState;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "capital")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private City city;
 
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "country_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Set<CountryLanguage> languages;
 }

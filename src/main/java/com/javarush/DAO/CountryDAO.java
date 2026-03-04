@@ -17,7 +17,7 @@ public class CountryDAO {
     public List<Country> getAll() {
         Query<Country> query =sessionFactory
                 .getCurrentSession()
-                .createQuery("SELECT c FROM Country c", Country.class);
+                .createQuery("SELECT c FROM Country c JOIN fetch c.languages", Country.class);
 
         return query.list();
     }

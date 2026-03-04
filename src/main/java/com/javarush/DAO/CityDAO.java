@@ -14,10 +14,14 @@ public class CityDAO {
         this.sessionFactory = sessionFactory;
     }
 
-    public List<City> getInems(int offset, int limit) {
+    public List<City> getItems(int offset, int limit) {
         Query<City> query = sessionFactory
                 .getCurrentSession()
                 .createQuery("SELECT c FROM City c", City.class);
+
+        query.setFirstResult(offset);
+        query.setMaxResults(limit);
+
         return query.list();
     }
 

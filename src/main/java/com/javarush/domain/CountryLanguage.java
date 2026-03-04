@@ -1,7 +1,7 @@
 package com.javarush.domain;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.math.BigDecimal;
 
@@ -16,7 +16,9 @@ public class CountryLanguage {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "coutry_id")
+    @JoinColumn(name = "country_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Country country;
 
     private String language;
