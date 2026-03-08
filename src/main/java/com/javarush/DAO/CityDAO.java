@@ -31,4 +31,16 @@ public class CityDAO {
                 .createQuery("SELECT COUNT(c) FROM City c", Long.class);
         return Math.toIntExact(query.uniqueResult());
     }
+
+    public City getById(Integer id) {
+        Query<City> query = sessionFactory
+                .getCurrentSession()
+  //              .createQuery("SELECT c FROM City c JOIN FETCH c.country WHERE c.id = :ID");
+                .createQuery("SELECT c FROM City c" +
+                        " JOIN FETCH c.country ct" +
+                        " JOIN FETCH ct.languages" +
+                        " WHERE c.id = :ID");
+        query.setParameter("ID", id);
+        return query.getSingleResult();
+    }
 }
