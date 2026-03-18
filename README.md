@@ -44,6 +44,6 @@
 ```
 3. Окружение
 ```bash
-docker run --name mysql_JavaRush_modul_4 -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=root --restart unless-stopped -v mysql:/var/lib/mysql mysql:8
-
+docker run --name mysql_JavaRush_module_4 -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=root --restart unless-stopped -v mysql:/var/lib/mysql mysql:8
+docker run -d --name redis_JavaRush_module_4 -p 6379:6379 -p 8001:8001 redis/redis-stack:latest
 ```
