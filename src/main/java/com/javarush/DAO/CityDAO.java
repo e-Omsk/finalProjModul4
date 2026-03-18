@@ -14,14 +14,12 @@ public class CityDAO {
         this.sessionFactory = sessionFactory;
     }
 
-    public List<City> getItems(int offset, int limit) {
+    public List<City> getAll() {
         Query<City> query = sessionFactory
                 .getCurrentSession()
-                .createQuery("SELECT c FROM City c", City.class);
-
-        query.setFirstResult(offset);
-        query.setMaxResults(limit);
-
+                .createQuery("SELECT DISTINCT c FROM City c " +
+                        "JOIN FETCH c.country ct " +
+                        "JOIN FETCH ct.languages", City.class);
         return query.list();
     }
 

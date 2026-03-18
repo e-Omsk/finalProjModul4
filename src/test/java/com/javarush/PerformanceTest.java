@@ -10,8 +10,10 @@ import com.javarush.domain.CountryLanguage;
 import com.javarush.redis.CityCountry;
 import com.javarush.redis.Language;
 import io.lettuce.core.RedisClient;
+import io.lettuce.core.RedisFuture;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
+import io.lettuce.core.api.async.RedisAsyncCommands;
 import io.lettuce.core.api.sync.RedisStringCommands;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -136,28 +138,33 @@ class PerformanceTest {
             List<City> allCities = new ArrayList<>();
             session.beginTransaction();
 
-            int totalCount = cityDAO.getTotalCount();
-            int step = 500;
-            for (int i = 0; i < totalCount; i += step) {
-                allCities.addAll(cityDAO.getItems(i, step));
-            }
+            allCities.addAll(cityDAO.getAll());
 
             session.getTransaction().commit();
             return allCities;
         }
     }
 
+    // Отдельный запрос для каждого города.
+    // Медленная запись. Не порядок.
+    // sync.set(String.valueOf(cityCountry.getId()), mapper.writeValueAsString(cityCountry));
+    // Попробуем через connection.async()
+
     private static void pushToRedis(List<CityCountry> data) {
         try (StatefulRedisConnection<String, String> connection = redisClient.connect()) {
-            RedisStringCommands<String, String> sync = connection.sync();
+            RedisAsyncCommands<String, String> async = connection.async();
+            // Отключаем автомотическое выполнение комманд
+            async.setAutoFlushCommands(false);
+
+            List<RedisFuture> futures = new ArrayList<>();
             for (CityCountry cityCountry : data) {
-                try {
-                    sync.set(String.valueOf(cityCountry.getId()), mapper.writeValueAsString(cityCountry));
-                } catch (
-                        JsonProcessingException e) {
-                    throw new RuntimeException(e);
-                }
+                String json = mapper.writeValueAsString(cityCountry);
+                futures.add(async.set(String.valueOf(cityCountry.getId()), json));
             }
+
+            async.flushCommands();
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
         }
     }
 
